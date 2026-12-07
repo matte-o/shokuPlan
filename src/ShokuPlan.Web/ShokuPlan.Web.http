@@ -1,0 +1,8 @@
+# Try API requests from VS Code: install the "REST Client" extension,
+# start the app (dotnet watch --project src/ShokuPlan.Web), then click "Send Request".
+
+@baseUrl = http://localhost:5125
+
+### Is the app running?
+GET {{baseUrl}}/api/v1/health
+Accept: application/json

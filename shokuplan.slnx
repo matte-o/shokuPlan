@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShokuPlan.Core/ShokuPlan.Core.csproj" />
+    <Project Path="src/ShokuPlan.Web/ShokuPlan.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShokuPlan.Core.Tests/ShokuPlan.Core.Tests.csproj" />
+  </Folder>
+</Solution>
