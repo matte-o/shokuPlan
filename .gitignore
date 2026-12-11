@@ -480,3 +480,11 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# shokuPLAN
+# Uploaded bread photos (step 6)
+App_Data/
+# Local database files
+*.db
+# Secrets for Docker Compose (step 3)
+.env
