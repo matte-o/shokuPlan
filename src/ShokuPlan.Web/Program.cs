@@ -1,5 +1,7 @@
+using Microsoft.EntityFrameworkCore;
 using MudBlazor.Services;
 using ShokuPlan.Web.Components;
+using ShokuPlan.Web.Data;
 using ShokuPlan.Web.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +11,10 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services.AddMudServices(); // MudBlazor's dialogs, snackbars, popovers, etc.
+
+// Postgres via EF Core. The connection string comes from User Secrets in dev, so the password stays out of git.
+builder.Services.AddDbContext<ShokuPlanDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("ShokuPlan")));
 
 var app = builder.Build();
 
