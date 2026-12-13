@@ -1,0 +1,26 @@
+# Runs Postgres for local development: docker compose up -d
+services:
+  # The database container
+  db:
+    # Official Postgres image, version 18
+    image: postgres:18
+    # Login and database name, filled in from .env (read by Docker, not the app).
+    # The app logs in with the same values from User Secrets (ConnectionStrings:ShokuPlan),
+    # because Docker only reads .env and .NET only reads User Secrets. Keep them in sync.
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    # Forward requests to localhost:5432 on this PC (only) into the container's port 5432.
+    # The app runs outside Docker, so this is its way in; 127.0.0.1 keeps other devices out.
+    ports:
+      - "127.0.0.1:5432:5432"
+    # Keep data in a named volume so it survives restarts
+    volumes:
+      - pgdata:/var/lib/postgresql
+    # Start again with Docker unless you stopped it
+    restart: unless-stopped
+
+# Named volumes used above
+volumes:
+  pgdata:
